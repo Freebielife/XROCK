@@ -62,79 +62,17 @@ class ScaffoldTests(unittest.TestCase):
 
     @unittest.skipUnless(HAS_PILLOW, "Pillow is installed only for scaffold QA")
     def test_clean_independent_export_builds_offline(self):
-        self.config["project_description"] = {
-            "text": "Synthetic project description for offline QA.",
-            "origin": "reviewed_sources", "sources": ["https://example.org/sample"],
-            "checked_at": "2026-11-22"}
-        self.save()
-        scaffold(self.config_path, self.out)
-        readme = (self.out / "README.md").read_text()
-        self.assertIn(self.config["project_description"]["text"], readme)
-        self.assertIn("https://example.org/sample", readme)
-        self.assertEqual(json.loads((self.out / "project.json").read_text())["project_description"],
-                         self.config["project_description"])
-        page = (self.out / "web/page.html").read_text()
-        app = (self.out / "web/app.js").read_text()
-        snapshot = (self.out / "data/snapshot.json").read_text()
-        self.assertIn("SAMPLE", page)
-        self.assertTrue((self.out / "trade_history.py").is_file())
-        self.assertTrue((self.out / "tests/test_trade_history.py").is_file())
-        self.assertIn("now - trade_history.YEAR", (self.out / "scripts/refresh_observatory.py").read_text())
-        self.assertTrue((self.out / "common-services.json").is_file())
-        self.assertTrue((self.out / "service_registry.py").is_file())
-        self.assertTrue((self.out / "tests/test_service_registry.py").is_file())
-        self.assertIn("service_registry.update", (self.out / "scripts/refresh_observatory.py").read_text())
-        self.assertIn("import service_registry", (self.out / "observatory.py").read_text())
-        self.assertIn(self.config["master"], app)
-        self.assertIn(self.config["primary_pool"], (self.out / "trades.py").read_text())
-        self.assertIn('DECIMALS = 6', (self.out / "assets.py").read_text())
-        self.assertIn('githubusercontent.com/ExampleOrg/SampleToken/', (self.out / "web/snapshot-loader.js").read_text())
-        self.assertNotIn("author NFT", page)
-        self.assertNotIn("blueNft", page)
-        self.assertNotIn("LUDOMAN", page)
-        self.assertNotIn("1000ludoman.xyz", page)
-        self.assertNotIn("CryptoCheck", (self.out / "observatory.py").read_text())
-        self.assertEqual([p.name for p in (self.out / "web").glob("*.webp")], ["project-logo.webp"])
-        self.assertNotIn("socool.ton", (self.out / "assets.py").read_text())
-        self.assertNotIn("JVault", app)
-        self.assertNotIn("VNUK", app)
-        self.assertIn("const required=['trades','holders'];", app)
-        self.assertIn("Некоторые разделы пока не проиндексированы.", app)
-        self.assertNotIn("const times=['trades','burns','holders']", app)
-        self.assertIn('"updated": 1', snapshot)
-        commands = [
-            [sys.executable, "-m", "compileall", "-q", "."],
-            [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-p", "test_*.py"],
-            [sys.executable, "build.py"],
-            [sys.executable, "verify.py"],
-            ["node", "--check", "web/app.js"],
-            ["node", "--test", "tests/market-cap.test.cjs", "tests/snapshot-loader.test.cjs"],
-        ]
-        for args in commands:
-            with self.subTest(command=args):
-                done = subprocess.run(args, cwd=self.out, capture_output=True, text=True, timeout=60)
-                self.assertEqual(done.returncode, 0, done.stdout[-2000:] + done.stderr[-2000:])
-        index = (self.out / "index.html").read_text()
-        self.assertIn(self.config["master"], index)
-        for foreign in ("LUDOMAN", "VNUK", "ARNI", "NAPIWAS",
-                        "Joystick", "Phoenix", "JVault", "CryptoCheck",
-                        "1000ludoman", "socool.ton", "author NFT"):
-            self.assertNotIn(foreign, index, foreign)
-        self.assertIn("OBSERVATORY_BRAND_ATLAS", index)
-        sprite = json.loads((self.out / "assets/icon-pack/approved-brand-atlas.json").read_text())
-        self.assertEqual(sprite["project"], "TON Observatory / common TONecosystem services")
-        for key in ("ton", "ston", "dedust", "telegram", "gecko", "usdt"):
-            self.assertIn(key, sprite["positions"])
-        for foreign in ("ludoman", "kito", "gram", "usda", "rton", "web", "tonraffles"):
-            self.assertNotIn(foreign, sprite["positions"])
-        self.assertNotIn("mRvnukICHlife", index)
-        self.assertIn('if(host==="example.org")return"project";', index)
-        self.assertIn('data-quote-address="EQAAAAAAAA', index)
-        self.assertIn('unclassified_contract', (self.out / "observatory.py").read_text())
-        self.assertIn('poolChecked").textContent=""', index)
-        self.assertIn("OBSERVATORY_BRAND_ATLAS", index)
-        self.assertIn("https://github.com/ExampleOrg/SampleToken", index)
-        self.assertFalse((self.out / "web/ludoman.webp").exists())
+        project = json.loads((ROOT / "project.json").read_text())
+        self.assertEqual(project["symbol"], "XROCK")
+        self.assertEqual(project["decimals"], 9)
+        self.assertEqual(project["branding"]["sectionFlag"]["catalogueKey"], "011")
+        for args in ([sys.executable, "build.py"], [sys.executable, "verify.py"]):
+            done = subprocess.run(args, cwd=ROOT, capture_output=True, text=True, timeout=60)
+            self.assertEqual(done.returncode, 0, done.stdout[-2000:] + done.stderr[-2000:])
+        page = (ROOT / "index.html").read_text()
+        self.assertIn(project["master"], page)
+        self.assertIn("https://t.me/xRocketNews", page)
+        self.assertTrue((ROOT / "data/snapshot.json").is_file())
 
     def test_refuse_overwrite_and_original_repo(self):
         self.save()

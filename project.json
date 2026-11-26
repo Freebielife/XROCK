@@ -1,0 +1,104 @@
+{
+  "slug": "xrock",
+  "name": "xRocket Token",
+  "symbol": "XROCK",
+  "master": "EQAVfEY2iKSpEkUhgFLFWAgHeSz2NH2XV-MvDuiKF5plSbsU",
+  "decimals": 9,
+  "github": {
+    "owner": "Freebielife",
+    "repo": "XROCK"
+  },
+  "pools": [
+    {
+      "address": "EQDNju2SfnC1GRejrhz4MU9CDZBgmSIVDf4Otf-x4hIU-EMF",
+      "dex": "dedust",
+      "quote": "TON",
+      "evidence": "https://tonapi.io/v2/accounts/EQDNju2SfnC1GRejrhz4MU9CDZBgmSIVDf4Otf-x4hIU-EMF/events?limit=100"
+    },
+    {
+      "address": "EQCvDnha6lYOxAbZ_BCqI34ZySmJ51VQ0XDNSdvQIH1EWPJS",
+      "dex": "stonfi",
+      "quote": "TON",
+      "evidence": "https://tonapi.io/v2/accounts/EQCvDnha6lYOxAbZ_BCqI34ZySmJ51VQ0XDNSdvQIH1EWPJS/events?limit=100"
+    },
+    {
+      "address": "EQDPbYNKx6UFPC-AgUjBQ0FwOJ-GmAzGMEeoDpYMwKDxSv-3",
+      "dex": "stonfi",
+      "quote": "TON",
+      "evidence": "https://tonapi.io/v2/accounts/EQDPbYNKx6UFPC-AgUjBQ0FwOJ-GmAzGMEeoDpYMwKDxSv-3/events?limit=100"
+    }
+  ],
+  "primary_pool": "EQDNju2SfnC1GRejrhz4MU9CDZBgmSIVDf4Otf-x4hIU-EMF",
+  "links": {
+    "website": "https://xrocket.tg",
+    "telegram": "https://t.me/xRocketNews"
+  },
+  "services": {
+    "UQD4uGNdB4a3f52mYOZf0x1nCmdd1DAvrLppL0a1cetTYCQx": "Binance",
+    "EQDPfqI17W9lF-3OmAJu92GOn22BoTMdTmW6cY4s0V-ArRRY": "Bybit"
+  },
+  "engine_version": "1.3.0",
+  "discovery": {
+    "checkedAt": 1795715193,
+    "sources": [
+      "https://tonapi.io/v2/jettons/EQAVfEY2iKSpEkUhgFLFWAgHeSz2NH2XV-MvDuiKF5plSbsU",
+      "https://api.geckoterminal.com/api/v2/networks/ton/tokens/EQAVfEY2iKSpEkUhgFLFWAgHeSz2NH2XV-MvDuiKF5plSbsU/pools?page=1",
+      "https://api.geckoterminal.com/api/v2/networks/ton/tokens/EQAVfEY2iKSpEkUhgFLFWAgHeSz2NH2XV-MvDuiKF5plSbsU/pools?page=2"
+    ],
+    "primaryPoolPolicy": "largest indexed USD liquidity among swap-verified supported TON pools"
+  },
+  "project_description": {
+    "text": "On-chain metadata for the verified XROCK contract describes XROCK as the official utility token of the xRocket bot. This is the project’s self-description.",
+    "origin": "token_metadata",
+    "sources": [
+      "https://tonapi.io/v2/jettons/EQAVfEY2iKSpEkUhgFLFWAgHeSz2NH2XV-MvDuiKF5plSbsU",
+      "https://xrocket.tg/",
+      "https://t.me/xRocketNews"
+    ],
+    "checked_at": "2026-11-26"
+  },
+  "flag_file": "web/project-flag.webp",
+  "logo_file": "web/project-logo.webp",
+  "logo_origin": "token_metadata",
+  "logo_source": "https://static.xrocket.tg/xrock.png",
+  "service_provenance": {
+    "0:f8b8635d0786b77f9da660e65fd31d670a675dd4302facba692f46b571eb5360": {
+      "category": "custody",
+      "source": "User-provided attribution, 2026-11-22; ownership not independently verified"
+    },
+    "0:cf7ea235ed6f6517edce98026ef7618e9f6d81a1331d4e65ba718e2cd15f80ad": {
+      "category": "custody",
+      "source": "User-provided attribution, 2026-11-22; ownership not independently verified"
+    }
+  },
+  "flag_source": "TONecoFlags #011 (selected by project owner)",
+  "template_repository": "Freebielife/TON-Observatory-Template",
+  "max_html_bytes": 2500000,
+  "ui": {
+    "holders_initial": 10,
+    "holders_expanded": 20
+  },
+  "methodology": {
+    "valuation": "last observed swap in primary_pool times CURRENT total supply; not circulating market cap",
+    "primary_pool": "EQDNju2SfnC1GRejrhz4MU9CDZBgmSIVDf4Otf-x4hIU-EMF",
+    "sellers": "sum of successful supported native TON swap sales; service roles excluded",
+    "holders": "balances excluding known services and identified contracts; unclassified accounts may remain until verified",
+    "burns": "accepted burn notifications and zero-address transfers shown as distinct evidence",
+    "usd": "historical TON/USD rate from CoinGecko",
+    "history": "incremental confirmed swaps; missing intervals remain partial"
+  },
+  "branding": {
+    "hero": {
+      "origin": "token_metadata",
+      "source": "https://static.xrocket.tg/xrock.png",
+      "file": "web/project-logo.webp"
+    },
+    "sectionFlag": {
+      "source": "TONecoFlags #011 (selected by project owner)",
+      "catalogueKey": "011",
+      "emoji": null,
+      "file": "web/project-flag.webp"
+    },
+    "channel": "https://t.me/xRocketNews"
+  }
+}
