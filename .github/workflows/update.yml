@@ -44,7 +44,7 @@ jobs:
           git add -- data/snapshot.json
           if ! git diff --cached --quiet; then
             git commit -m "Refresh XROCK data independently of HTML"
-            git pull --rebase origin main
+            git pull --rebase --autostash origin main
             git push origin HEAD:main
           fi
       - name: Build and publish verified snapshot
